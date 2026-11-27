@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>SRT and WebVTT QC linter</title>
+  <meta name="description" content="Review subtitle timing, characters per second, line length, overlaps and shot gaps in your browser.">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main>
+    <header class="mast">
+      <p class="kicker">Timed text / Quality control</p>
+      <h1>Subtitle QC</h1>
+      <p>Paste SRT or WebVTT to check timing, reading speed and shot clearance. Subtitle text stays in this tab.</p>
+    </header>
+    <noscript>Enable JavaScript to lint subtitle text.</noscript>
+    <div class="workbench">
+      <form id="qc-form">
+        <div class="editor-top">
+          <label for="subtitle">Subtitle text</label>
+          <div class="samples">
+            <button id="sample-srt" type="button">SRT sample</button>
+            <button id="sample-vtt" type="button">VTT sample</button>
+          </div>
+        </div>
+        <textarea id="subtitle" name="subtitle" spellcheck="false" rows="14"></textarea>
+        <div class="fields">
+          <label>Format<select name="format"><option value="auto">Auto-detect</option><option value="srt">SubRip (SRT)</option><option value="vtt">WebVTT</option></select></label>
+          <label>Max characters/sec<input type="number" name="maxCps" min="0.01" step="any" value="20" required></label>
+          <label>Max chars/line<input type="number" name="maxLineLength" min="1" step="1" value="42" required></label>
+        </div>
+        <label>Shot cuts (ms)<input name="cuts" inputmode="text" aria-describedby="cuts-help" placeholder="e.g. 2500, 5200"></label>
+        <p class="hint" id="cuts-help">Optional. Separate cut times with commas or spaces.</p>
+        <details>
+          <summary>Timing limits</summary>
+          <div class="fields">
+            <label>Min duration (ms)<input type="number" name="minDurationMs" min="0" step="1" value="500" required></label>
+            <label>Max duration (ms)<input type="number" name="maxDurationMs" min="1" step="1" value="7000" required></label>
+            <label>Min cue gap (ms)<input type="number" name="minCueGapMs" min="0" step="1" value="0" required></label>
+            <label>Min shot gap (ms)<input type="number" name="minShotGapMs" min="0" step="1" value="80" required></label>
+          </div>
+        </details>
+        <button class="run" type="submit">Run QC</button>
+      </form>
+
+      <section class="report" aria-labelledby="report-title">
+        <h2 id="report-title">QC report</h2>
+        <p role="status" id="status"></p>
+        <div id="results" hidden>
+          <ol id="issues" class="issues" aria-label="Cue diagnostics"></ol>
+          <p id="issue-limit" class="hint" hidden></p>
+          <h3>Cue metrics</h3>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="Cue metrics table">
+            <table>
+              <thead><tr><th scope="col">Cue</th><th scope="col">Readable text</th><th scope="col">CPS</th><th scope="col">CPL</th></tr></thead>
+              <tbody id="cue-rows"></tbody>
+            </table>
+          </div>
+          <p id="cue-limit" class="hint" hidden></p>
+          <p class="hint">Cue boundaries aligned exactly with a shot cut pass the shot-gap check.</p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <a href="https://github.com/shihaowei49-cloud/srt-vtt-broadcast-qc-linter">Source on GitHub</a>
+      <a href="https://subpackqc.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_2">SubPackQC</a>
+      <a href="https://srtqc.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_2">SRTQC</a>
+    </footer>
+  </main>
+</body>
+</html>

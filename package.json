@@ -1,0 +1,22 @@
+{
+  "name": "srt-vtt-broadcast-qc-linter",
+  "version": "1.0.0",
+  "description": "Dependency-free SRT and WebVTT timing, readability and shot-gap quality checks.",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shihaowei49-cloud/srt-vtt-broadcast-qc-linter.git"
+  },
+  "homepage": "https://shihaowei49-cloud.github.io/srt-vtt-broadcast-qc-linter/"
+}
