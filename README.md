@@ -39,5 +39,5 @@ Visible counts include spaces within a line, exclude line breaks and common dire
 
 Run `node --test` on Node.js 20+. Serve the `docs` directory over HTTP or point a GitHub Pages branch deployment at `/docs`. After editing the library, run `cp src/index.js docs/lib.js`. The demo keeps subtitle text in the tab and renders it as plain text.
 
-- [SubPackQC](https://subpackqc.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
-- [SRTQC](https://srtqc.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
+- [SubPackQC](https://subpackqc.rowanapps.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
+- [SameFontPack](https://samefont.rowanapps.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_2)
